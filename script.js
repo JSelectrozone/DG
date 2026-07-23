@@ -96,8 +96,10 @@ const PRODUCTS = [
   }
 ];
 
-// Global Active Product Variable
+// Global Active Product & Payment Flow State
 let activeProduct = null;
+let currentModalStep = 1;
+let savedCustomerData = {};
 
 /* ==========================================================================
    3. INITIALIZATION ON DOM READY
@@ -201,13 +203,27 @@ function setupFilterTabs() {
 }
 
 /* ==========================================================================
-   7. ORDER MODAL POPUP & DYNAMIC FORM FIELDS
+   7. ORDER MODAL POPUP & PAYMENT FLOW
    ========================================================================== */
 function openOrderModal(productId) {
   activeProduct = PRODUCTS.find(p => p.id === productId);
   if (!activeProduct) return;
 
+  currentModalStep = 1;
+  savedCustomerData = {};
+
   const modalOverlay = document.getElementById("orderModal");
+  renderModalStep1();
+
+  if (modalOverlay) {
+    modalOverlay.classList.add("active");
+  }
+  document.body.style.overflow = "hidden";
+}
+
+function renderModalStep1() {
+  if (!activeProduct) return;
+
   const modalTitle = document.getElementById("modalTitle");
   const modalSubtitle = document.getElementById("modalSubtitle");
   const formContainer = document.getElementById("modalDynamicForm");
@@ -215,19 +231,18 @@ function openOrderModal(productId) {
   modalTitle.innerText = activeProduct.name;
   modalSubtitle.innerText = `Category: ${activeProduct.category} • Price: ${activeProduct.price}`;
 
-  // Generate category-specific fields
   let formHTML = "";
 
   if (activeProduct.category === "RC") {
     formHTML = `
       <div class="form-group">
         <label for="vehicleNumber"><i class="fa-solid fa-car"></i> Vehicle Number <span style="color:#EF4444">*</span></label>
-        <input type="text" id="vehicleNumber" class="form-control" placeholder="e.g. KA 01 AB 1234" required style="text-transform: uppercase;">
+        <input type="text" id="vehicleNumber" class="form-control" placeholder="e.g. KA 01 AB 1234" required style="text-transform: uppercase;" value="${savedCustomerData.vehicleVal || ''}">
         <div class="error-text" id="errVehicle">Please enter a valid Vehicle Registration Number.</div>
       </div>
       <div class="form-group">
         <label for="customerWhatsapp"><i class="fa-brands fa-whatsapp"></i> Customer WhatsApp Number <span style="color:#EF4444">*</span></label>
-        <input type="tel" id="customerWhatsapp" class="form-control" placeholder="e.g. 9876543210" maxlength="10" required>
+        <input type="tel" id="customerWhatsapp" class="form-control" placeholder="e.g. 9876543210" maxlength="10" required value="${savedCustomerData.whatsappVal || ''}">
         <div class="error-text" id="errWhatsapp">Please enter a valid 10-digit WhatsApp Number.</div>
       </div>
     `;
@@ -235,17 +250,17 @@ function openOrderModal(productId) {
     formHTML = `
       <div class="form-group">
         <label for="dlNumber"><i class="fa-solid fa-id-card"></i> DL Number <span style="color:#EF4444">*</span></label>
-        <input type="text" id="dlNumber" class="form-control" placeholder="e.g. KA01 20230098765" required style="text-transform: uppercase;">
+        <input type="text" id="dlNumber" class="form-control" placeholder="e.g. KA01 20230098765" required style="text-transform: uppercase;" value="${savedCustomerData.dlVal || ''}">
         <div class="error-text" id="errDl">Please enter a valid Driving Licence Number.</div>
       </div>
       <div class="form-group">
         <label for="dob"><i class="fa-solid fa-calendar-days"></i> Date of Birth (DOB) <span style="color:#EF4444">*</span></label>
-        <input type="date" id="dob" class="form-control" required>
+        <input type="date" id="dob" class="form-control" required value="${savedCustomerData.dobVal || ''}">
         <div class="error-text" id="errDob">Please select your Date of Birth.</div>
       </div>
       <div class="form-group">
         <label for="customerWhatsapp"><i class="fa-brands fa-whatsapp"></i> Customer WhatsApp Number <span style="color:#EF4444">*</span></label>
-        <input type="tel" id="customerWhatsapp" class="form-control" placeholder="e.g. 9876543210" maxlength="10" required>
+        <input type="tel" id="customerWhatsapp" class="form-control" placeholder="e.g. 9876543210" maxlength="10" required value="${savedCustomerData.whatsappVal || ''}">
         <div class="error-text" id="errWhatsapp">Please enter a valid 10-digit WhatsApp Number.</div>
       </div>
     `;
@@ -253,30 +268,105 @@ function openOrderModal(productId) {
     formHTML = `
       <div class="form-group">
         <label for="fullName"><i class="fa-solid fa-user"></i> Full Name <span style="color:#EF4444">*</span></label>
-        <input type="text" id="fullName" class="form-control" placeholder="As per RTO Records" required>
+        <input type="text" id="fullName" class="form-control" placeholder="As per RTO Records" required value="${savedCustomerData.nameVal || ''}">
         <div class="error-text" id="errName">Please enter your Full Name.</div>
       </div>
       <div class="form-group">
         <label for="dob"><i class="fa-solid fa-calendar-days"></i> Date of Birth (DOB) <span style="color:#EF4444">*</span></label>
-        <input type="date" id="dob" class="form-control" required>
+        <input type="date" id="dob" class="form-control" required value="${savedCustomerData.dobVal || ''}">
         <div class="error-text" id="errDob">Please select your Date of Birth.</div>
       </div>
       <div class="form-group">
         <label for="district"><i class="fa-solid fa-location-dot"></i> District <span style="color:#EF4444">*</span></label>
-        <input type="text" id="district" class="form-control" placeholder="e.g. Bengaluru / Mysuru / All India" required>
+        <input type="text" id="district" class="form-control" placeholder="e.g. Bengaluru / Mysuru / All India" required value="${savedCustomerData.districtVal || ''}">
         <div class="error-text" id="errDistrict">Please enter your District.</div>
       </div>
       <div class="form-group">
         <label for="customerWhatsapp"><i class="fa-brands fa-whatsapp"></i> Customer WhatsApp Number <span style="color:#EF4444">*</span></label>
-        <input type="tel" id="customerWhatsapp" class="form-control" placeholder="e.g. 9876543210" maxlength="10" required>
+        <input type="tel" id="customerWhatsapp" class="form-control" placeholder="e.g. 9876543210" maxlength="10" required value="${savedCustomerData.whatsappVal || ''}">
         <div class="error-text" id="errWhatsapp">Please enter a valid 10-digit WhatsApp Number.</div>
       </div>
     `;
   }
 
-  formContainer.innerHTML = formHTML;
-  modalOverlay.classList.add("active");
-  document.body.style.overflow = "hidden";
+  formHTML += `
+    <button type="submit" class="btn-proceed-payment" id="btnProceedPayment">
+      <i class="fa-solid fa-credit-card"></i> Proceed to Payment
+    </button>
+  `;
+
+  if (formContainer) {
+    formContainer.innerHTML = formHTML;
+  }
+
+  const extBtn = document.getElementById("btnSubmitWhatsapp");
+  if (extBtn) extBtn.style.display = "none";
+}
+
+function renderModalStep2() {
+  if (!activeProduct) return;
+
+  const modalTitle = document.getElementById("modalTitle");
+  const modalSubtitle = document.getElementById("modalSubtitle");
+  const formContainer = document.getElementById("modalDynamicForm");
+
+  modalTitle.innerText = "Complete Payment";
+  modalSubtitle.innerText = "Scan the QR code below using PhonePe, Google Pay, Paytm or any UPI app and complete your payment.";
+
+  let formHTML = `
+    <div class="payment-qr-wrapper">
+      <div class="qr-code-card">
+        <img src="images/merchant_qr.svg?v=2" alt="PhonePe Merchant QR Code" class="qr-code-img" id="merchantQrImage">
+      </div>
+
+      <div class="amount-payable-box">
+        <span class="amount-payable-label">Amount Payable:</span>
+        <span class="amount-payable-value">${activeProduct.price}</span>
+      </div>
+
+      <p class="payment-instruction-text">
+        After completing your payment, enter your UPI Transaction ID below.
+      </p>
+
+      <div class="trust-note-badge">
+        <i class="fa-solid fa-shield-halved"></i> Your order will be processed after payment verification.
+      </div>
+
+      <div class="form-group" style="text-align: left; position: relative; z-index: 20;">
+        <label for="transactionId"><i class="fa-solid fa-receipt"></i> Enter UPI Transaction ID <span style="color:#EF4444">*</span></label>
+        <input 
+          type="text" 
+          id="transactionId" 
+          name="transactionId" 
+          class="form-control" 
+          placeholder="Example: T240817123456789" 
+          required 
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          style="pointer-events: auto !important; touch-action: auto !important; user-select: text !important; -webkit-user-select: text !important; position: relative !important; z-index: 30 !important; cursor: text !important;"
+        >
+        <div class="error-text" id="errTxn">Please enter your payment transaction ID.</div>
+      </div>
+
+      <button type="submit" class="btn-submit-order" id="btnSubmitOrder" style="position: relative; z-index: 20;">
+        <i class="fa-brands fa-whatsapp"></i> Submit Order
+      </button>
+    </div>
+  `;
+
+  if (formContainer) {
+    formContainer.innerHTML = formHTML;
+  }
+
+  // Ensure focus and interactive responsiveness on mobile and desktop
+  setTimeout(() => {
+    const txnInput = document.getElementById("transactionId");
+    if (txnInput) {
+      txnInput.focus();
+    }
+  }, 100);
 }
 
 function closeModal() {
@@ -286,6 +376,8 @@ function closeModal() {
   }
   document.body.style.overflow = "auto";
   activeProduct = null;
+  currentModalStep = 1;
+  savedCustomerData = {};
 }
 
 function setupModalEvents() {
@@ -309,122 +401,146 @@ function setupModalEvents() {
 }
 
 /* ==========================================================================
-   8. FORM VALIDATION & WHATSAPP MESSAGE GENERATOR
+   8. FORM VALIDATION, PAYMENT DISPLAY & WHATSAPP MESSAGE GENERATOR
    ========================================================================== */
 function handleFormSubmission(e) {
   e.preventDefault();
   if (!activeProduct) return;
 
-  let isValid = true;
-  let waMessage = "";
+  if (currentModalStep === 1) {
+    let isValid = true;
 
-  const whatsappInput = document.getElementById("customerWhatsapp");
-  const whatsappVal = whatsappInput ? whatsappInput.value.trim() : "";
-  const errWhatsapp = document.getElementById("errWhatsapp");
+    const whatsappInput = document.getElementById("customerWhatsapp");
+    const whatsappVal = whatsappInput ? whatsappInput.value.trim() : "";
+    const errWhatsapp = document.getElementById("errWhatsapp");
 
-  // Validate 10-digit Phone Number
-  if (!/^[6-9]\d{9}$/.test(whatsappVal)) {
-    if (errWhatsapp) errWhatsapp.style.display = "block";
-    isValid = false;
-  } else {
-    if (errWhatsapp) errWhatsapp.style.display = "none";
+    if (!/^[6-9]\d{9}$/.test(whatsappVal)) {
+      if (errWhatsapp) errWhatsapp.style.display = "block";
+      isValid = false;
+    } else {
+      if (errWhatsapp) errWhatsapp.style.display = "none";
+    }
+
+    if (activeProduct.category === "RC") {
+      const vehicleInput = document.getElementById("vehicleNumber");
+      const vehicleVal = vehicleInput ? vehicleInput.value.trim().toUpperCase() : "";
+      const errVehicle = document.getElementById("errVehicle");
+
+      if (!vehicleVal || vehicleVal.length < 5) {
+        if (errVehicle) errVehicle.style.display = "block";
+        isValid = false;
+      } else {
+        if (errVehicle) errVehicle.style.display = "none";
+      }
+
+      if (!isValid) return;
+
+      savedCustomerData = { vehicleVal, whatsappVal };
+
+    } else if (activeProduct.category === "DL") {
+      const dlInput = document.getElementById("dlNumber");
+      const dobInput = document.getElementById("dob");
+      const errDl = document.getElementById("errDl");
+      const errDob = document.getElementById("errDob");
+
+      const dlVal = dlInput ? dlInput.value.trim().toUpperCase() : "";
+      const dobVal = dobInput ? dobInput.value : "";
+
+      if (!dlVal) {
+        if (errDl) errDl.style.display = "block";
+        isValid = false;
+      } else {
+        if (errDl) errDl.style.display = "none";
+      }
+
+      if (!dobVal) {
+        if (errDob) errDob.style.display = "block";
+        isValid = false;
+      } else {
+        if (errDob) errDob.style.display = "none";
+      }
+
+      if (!isValid) return;
+
+      const formattedDob = formatDateString(dobVal);
+      savedCustomerData = { dlVal, dobVal, formattedDob, whatsappVal };
+
+    } else if (activeProduct.category === "FIND DL") {
+      const nameInput = document.getElementById("fullName");
+      const dobInput = document.getElementById("dob");
+      const districtInput = document.getElementById("district");
+
+      const errName = document.getElementById("errName");
+      const errDob = document.getElementById("errDob");
+      const errDistrict = document.getElementById("errDistrict");
+
+      const nameVal = nameInput ? nameInput.value.trim() : "";
+      const dobVal = dobInput ? dobInput.value : "";
+      const districtVal = districtInput ? districtInput.value.trim() : "";
+
+      if (!nameVal) {
+        if (errName) errName.style.display = "block";
+        isValid = false;
+      } else {
+        if (errName) errName.style.display = "none";
+      }
+
+      if (!dobVal) {
+        if (errDob) errDob.style.display = "block";
+        isValid = false;
+      } else {
+        if (errDob) errDob.style.display = "none";
+      }
+
+      if (!districtVal) {
+        if (errDistrict) errDistrict.style.display = "block";
+        isValid = false;
+      } else {
+        if (errDistrict) errDistrict.style.display = "none";
+      }
+
+      if (!isValid) return;
+
+      const formattedDob = formatDateString(dobVal);
+      savedCustomerData = { nameVal, dobVal, formattedDob, districtVal, whatsappVal };
+    }
+
+    // Transition modal to Step 2 (Payment Page with Merchant QR Code)
+    currentModalStep = 2;
+    renderModalStep2();
+
+  } else if (currentModalStep === 2) {
+    const txnInput = document.getElementById("transactionId");
+    const txnVal = txnInput ? txnInput.value.trim() : "";
+    const errTxn = document.getElementById("errTxn");
+
+    if (!txnVal) {
+      if (errTxn) {
+        errTxn.innerText = "Please enter your payment transaction ID.";
+        errTxn.style.display = "block";
+      }
+      return;
+    } else {
+      if (errTxn) errTxn.style.display = "none";
+    }
+
+    let waMessage = "";
+
+    if (activeProduct.category === "RC") {
+      waMessage = `Hello DGHORIZON,\n\nNew Order Received\n\nProduct:\n${activeProduct.name}\n\nVehicle Number:\n${savedCustomerData.vehicleVal}\n\nCustomer WhatsApp:\n${savedCustomerData.whatsappVal}\n\nPayment Status:\nPaid\n\nTransaction ID:\n${txnVal}\n\nPlease process my order.`;
+
+    } else if (activeProduct.category === "DL") {
+      waMessage = `Hello DGHORIZON,\n\nNew Order Received\n\nProduct:\n${activeProduct.name}\n\nDL Number:\n${savedCustomerData.dlVal}\n\nDate of Birth:\n${savedCustomerData.formattedDob}\n\nCustomer WhatsApp:\n${savedCustomerData.whatsappVal}\n\nPayment Status:\nPaid\n\nTransaction ID:\n${txnVal}\n\nPlease process my order.`;
+
+    } else if (activeProduct.category === "FIND DL") {
+      waMessage = `Hello DGHORIZON,\n\nNew Order Received\n\nProduct:\nFind Your DL\n\nName:\n${savedCustomerData.nameVal}\n\nDate of Birth:\n${savedCustomerData.formattedDob}\n\nDistrict:\n${savedCustomerData.districtVal}\n\nCustomer WhatsApp:\n${savedCustomerData.whatsappVal}\n\nPayment Status:\nPaid\n\nTransaction ID:\n${txnVal}\n\nPlease process my order.`;
+    }
+
+    const waUrl = `https://wa.me/91${CONFIG.BUSINESS_WHATSAPP}?text=${encodeURIComponent(waMessage)}`;
+    window.open(waUrl, "_blank");
+
+    closeModal();
   }
-
-  if (activeProduct.category === "RC") {
-    const vehicleInput = document.getElementById("vehicleNumber");
-    const vehicleVal = vehicleInput ? vehicleInput.value.trim().toUpperCase() : "";
-    const errVehicle = document.getElementById("errVehicle");
-
-    if (!vehicleVal || vehicleVal.length < 5) {
-      if (errVehicle) errVehicle.style.display = "block";
-      isValid = false;
-    } else {
-      if (errVehicle) errVehicle.style.display = "none";
-    }
-
-    if (!isValid) return;
-
-    // Prepare WhatsApp Message for RC
-    waMessage = `Hello ${CONFIG.WEBSITE_NAME}\n\nI want to order:\n\nProduct:\n${activeProduct.name}\n\nVehicle Number:\n${vehicleVal}\n\nCustomer WhatsApp:\n${whatsappVal}\n\nPlease contact me.`;
-
-  } else if (activeProduct.category === "DL") {
-    const dlInput = document.getElementById("dlNumber");
-    const dobInput = document.getElementById("dob");
-    const errDl = document.getElementById("errDl");
-    const errDob = document.getElementById("errDob");
-
-    const dlVal = dlInput ? dlInput.value.trim().toUpperCase() : "";
-    const dobVal = dobInput ? dobInput.value : "";
-
-    if (!dlVal) {
-      if (errDl) errDl.style.display = "block";
-      isValid = false;
-    } else {
-      if (errDl) errDl.style.display = "none";
-    }
-
-    if (!dobVal) {
-      if (errDob) errDob.style.display = "block";
-      isValid = false;
-    } else {
-      if (errDob) errDob.style.display = "none";
-    }
-
-    if (!isValid) return;
-
-    // Format DOB to DD/MM/YYYY
-    const formattedDob = formatDateString(dobVal);
-
-    // Prepare WhatsApp Message for DL
-    waMessage = `Hello ${CONFIG.WEBSITE_NAME}\n\nI want to order:\n\nProduct:\n${activeProduct.name}\n\nDL Number:\n${dlVal}\n\nDOB:\n${formattedDob}\n\nCustomer WhatsApp:\n${whatsappVal}\n\nPlease contact me.`;
-
-  } else if (activeProduct.category === "FIND DL") {
-    const nameInput = document.getElementById("fullName");
-    const dobInput = document.getElementById("dob");
-    const districtInput = document.getElementById("district");
-
-    const errName = document.getElementById("errName");
-    const errDob = document.getElementById("errDob");
-    const errDistrict = document.getElementById("errDistrict");
-
-    const nameVal = nameInput ? nameInput.value.trim() : "";
-    const dobVal = dobInput ? dobInput.value : "";
-    const districtVal = districtInput ? districtInput.value.trim() : "";
-
-    if (!nameVal) {
-      if (errName) errName.style.display = "block";
-      isValid = false;
-    } else {
-      if (errName) errName.style.display = "none";
-    }
-
-    if (!dobVal) {
-      if (errDob) errDob.style.display = "block";
-      isValid = false;
-    } else {
-      if (errDob) errDob.style.display = "none";
-    }
-
-    if (!districtVal) {
-      if (errDistrict) errDistrict.style.display = "block";
-      isValid = false;
-    } else {
-      if (errDistrict) errDistrict.style.display = "none";
-    }
-
-    if (!isValid) return;
-
-    const formattedDob = formatDateString(dobVal);
-
-    // Prepare WhatsApp Message for FIND DL
-    waMessage = `Hello ${CONFIG.WEBSITE_NAME}\n\nI want to Find My Driving Licence\n\nName:\n${nameVal}\n\nDOB:\n${formattedDob}\n\nDistrict:\n${districtVal}\n\nCustomer WhatsApp:\n${whatsappVal}\n\nPlease contact me.`;
-  }
-
-  // Open WhatsApp with encoded message
-  const waUrl = `https://wa.me/91${CONFIG.BUSINESS_WHATSAPP}?text=${encodeURIComponent(waMessage)}`;
-  window.open(waUrl, "_blank");
-
-  closeModal();
 }
 
 /* Helper function to format YYYY-MM-DD date to DD/MM/YYYY */
