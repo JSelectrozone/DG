@@ -360,11 +360,20 @@ function renderModalStep2() {
     formContainer.innerHTML = formHTML;
   }
 
+  const modalBox = document.querySelector(".modal-box");
+  if (modalBox) {
+    modalBox.scrollTop = 0;
+  }
+
   // Ensure focus and interactive responsiveness on mobile and desktop
   setTimeout(() => {
     const txnInput = document.getElementById("transactionId");
     if (txnInput) {
-      txnInput.focus();
+      txnInput.addEventListener("focus", () => {
+        setTimeout(() => {
+          txnInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 150);
+      });
     }
   }, 100);
 }
