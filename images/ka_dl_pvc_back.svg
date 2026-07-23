@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380">
+  <defs>
+    <!-- Heavy Blur Filter for Privacy Censor -->
+    <filter id="censorBlurDL" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.5" />
+    </filter>
+
+    <filter id="frostedBoxDL" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+
+    <linearGradient id="photoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="4" y="4" width="592" height="372" rx="16" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+
+  <!-- TOP HEADER / DETAILS SECTION 1 -->
+  <g font-family="'Courier New', Courier, monospace" font-weight="800" font-size="12.5" fill="#000000">
+    <!-- Row 1: DL No. & DOI & FORM-7 -->
+    <text x="24" y="32">DL No.    : </text>
+    <!-- First Half Clear (KA05 2014) -->
+    <text x="145" y="32" font-weight="900" font-size="13" fill="#000000">KA05 2014</text>
+    
+    <!-- Second Half HALF-BLURRED (0003583) -->
+    <g transform="translate(232, 16)">
+      <text x="5" y="15" font-weight="900" font-size="13" fill="#000000" filter="url(#censorBlurDL)">0003583</text>
+      <rect x="0" y="0" width="85" height="22" rx="3" fill="rgba(148, 163, 184, 0.7)" filter="url(#frostedBoxDL)" stroke="#475569" stroke-width="1"/>
+      <text x="42" y="14" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-weight="800" font-size="8.5" fill="#0F172A" letter-spacing="0.5">BLURRED</text>
+    </g>
+
+    <!-- DOI -->
+    <text x="330" y="32">DOI : 13/02/2014</text>
+
+    <!-- FORM-7 (Top Right) -->
+    <text x="575" y="25" text-anchor="end" font-family="'Segoe UI', sans-serif" font-weight="900" font-size="12" fill="#000000">FORM - 7</text>
+    <text x="575" y="39" text-anchor="end" font-family="'Segoe UI', sans-serif" font-weight="700" font-size="10" fill="#000000">[See Rule 16(2)]</text>
+
+    <!-- Row 2: NAME & B.G. -->
+    <text x="24" y="52">NAME      : </text>
+    <!-- First Half Clear (SIDDA) -->
+    <text x="145" y="52" font-weight="900" font-size="13" fill="#000000">SIDDA</text>
+    
+    <!-- Second Half HALF-BLURRED (RAJU C) -->
+    <g transform="translate(192, 38)">
+      <text x="4" y="13" font-weight="900" font-size="13" fill="#000000" filter="url(#censorBlurDL)">RAJU C</text>
+      <rect x="0" y="0" width="68" height="20" rx="3" fill="rgba(148, 163, 184, 0.7)" filter="url(#frostedBoxDL)" stroke="#475569" stroke-width="1"/>
+      <text x="34" y="13" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-weight="800" font-size="8.5" fill="#0F172A">BLURRED</text>
+    </g>
+
+    <text x="330" y="52">B.G. : N/A</text>
+
+    <!-- Row 3: D.O.B & BADGE NO -->
+    <text x="24" y="71">D.O.B     : 06/07/1994</text>
+    <text x="330" y="71">BADGE NO: N/A</text>
+
+    <!-- Row 4: VALID TILL -->
+    <text x="24" y="90">VALID TILL: 12/02/2034</text>
+  </g>
+
+  <!-- MIDDLE SECTION: PHOTO (LEFT), VALIDITY & COV (CENTER), VERTICAL CDOI (RIGHT) -->
+  
+  <!-- Holder Photo Box (Left) - HALF BLURRED PHOTO -->
+  <g transform="translate(24, 102)">
+    <rect x="0" y="0" width="105" height="125" rx="4" fill="url(#photoBg)" stroke="#334155" stroke-width="1.5"/>
+    
+    <!-- Portrait Head & Body Silhouette / Sketch -->
+    <!-- Background Hair & Head -->
+    <path d="M 22,35 C 20,15 85,15 83,35 C 88,48 82,65 78,72 C 68,85 37,85 27,72 Z" fill="#0F172A"/>
+    <!-- Face Oval -->
+    <ellipse cx="52.5" cy="48" rx="22" ry="26" fill="#D1A881"/>
+    <!-- Eyes & Brows -->
+    <ellipse cx="44" cy="45" rx="3" ry="2" fill="#1E1B4B"/>
+    <ellipse cx="61" cy="45" rx="3" ry="2" fill="#1E1B4B"/>
+    <path d="M 39,40 Q 44,37 49,40" stroke="#0F172A" stroke-width="1.5" fill="none"/>
+    <path d="M 56,40 Q 61,37 66,40" stroke="#0F172A" stroke-width="1.5" fill="none"/>
+    <!-- Nose & Mouth (Lower Face) -->
+    <path d="M 52,47 L 50,55 L 55,55" stroke="#78350F" stroke-width="1.2" fill="none"/>
+    <path d="M 45,62 Q 52.5,66 60,62" stroke="#78350F" stroke-width="1.8" fill="none"/>
+    <!-- Shoulders / Jacket -->
+    <path d="M 10,120 C 12,90 93,90 95,120 Z" fill="#334155"/>
+
+    <!-- PHOTO BOTTOM HALF BLURRED CENSOR OVERLAY -->
+    <g transform="translate(0, 58)">
+      <!-- Duplicate bottom half face blurred -->
+      <ellipse cx="52.5" cy="-10" rx="22" ry="26" fill="#D1A881" filter="url(#censorBlurDL)"/>
+      <path d="M 10,62 C 12,32 93,32 95,62 Z" fill="#334155" filter="url(#censorBlurDL)"/>
+      
+      <!-- Frosted Blur Box -->
+      <rect x="0" y="0" width="105" height="67" rx="2" fill="rgba(148, 163, 184, 0.72)" filter="url(#frostedBoxDL)" stroke="#475569" stroke-width="1"/>
+      
+      <!-- Censor Tag overlay -->
+      <rect x="18" y="20" width="69" height="22" rx="4" fill="#0F172A" opacity="0.85"/>
+      <text x="52.5" y="34" text-anchor="middle" font-family="'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="10" fill="#F8FAFC" letter-spacing="1">PHOTO BLURRED</text>
+    </g>
+  </g>
+
+  <!-- Middle Center Text Details -->
+  <g font-family="'Courier New', Courier, monospace" font-weight="800" font-size="12.5" fill="#000000">
+    <text x="180" y="132" font-family="'Segoe UI', sans-serif" font-weight="900" font-size="13" letter-spacing="0.8">VALID THROUGHOUT INDIA</text>
+
+    <text x="180" y="155">COV : MCWG - NT 13/02/2014</text>
+    <text x="180" y="174">    : N/A</text>
+    <text x="180" y="193">    : N/A</text>
+  </g>
+
+  <!-- Vertical Right Text (CDOI: 20/09/2001) -->
+  <g transform="translate(568, 130) rotate(90)">
+    <text x="0" y="0" font-family="'Courier New', Courier, monospace" font-weight="800" font-size="12" fill="#000000" letter-spacing="1">CDOI: 20/09/2001</text>
+  </g>
+
+  <!-- ADDRESS SECTION -->
+  <g font-family="'Courier New', Courier, monospace" font-weight="800" font-size="12" fill="#000000">
+    <text x="24" y="246">C/o        : CHANDRA NAIK</text>
+    <text x="24" y="265">ADDRESS    : SANGAMA, KANAKAPURA, RAMANAGAR DISTRICT</text>
+    <text x="145" y="282">(SVDS), Kanakapura, Ramanagara, KA 562117</text>
+  </g>
+
+  <!-- BOTTOM SIGNATURES & STAMP SECTION -->
+  <!-- Bottom Left: Sign. Of Holder -->
+  <g transform="translate(24, 298)">
+    <!-- Blue handwritten signature -->
+    <path d="M 10,22 C 15,10 25,5 30,18 C 35,30 45,10 55,20 Q 65,25 75,15" fill="none" stroke="#1E40AF" stroke-width="2" stroke-linecap="round"/>
+    <text x="0" y="44" font-family="'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="11.5" fill="#000000">Sign. Of Holder</text>
+  </g>
+
+  <!-- Bottom Right: Sign. Licencing Authority & RTO BANGALORE (SOUTH) -->
+  <g transform="translate(360, 298)">
+    <!-- Blue handwritten signature / stamp line -->
+    <path d="M 80,18 C 90,5 110,5 120,20 Q 135,28 150,12" fill="none" stroke="#1E40AF" stroke-width="2" stroke-linecap="round"/>
+    <text x="195" y="44" text-anchor="end" font-family="'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="11.5" fill="#000000">Sign. Licencing Authority</text>
+    <text x="195" y="62" text-anchor="end" font-family="'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="13" fill="#1E3A8A">RTO BANGALORE (SOUTH)</text>
+  </g>
+</svg>

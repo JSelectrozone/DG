@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <!-- Navy Blue Gradient -->
+    <linearGradient id="embNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+    <!-- Vibrant Teal Gradient -->
+    <linearGradient id="embTealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="50%" stop-color="#14B8A6" />
+      <stop offset="100%" stop-color="#0D9488" />
+    </linearGradient>
+
+    <!-- Outer Ring Gradient -->
+    <linearGradient id="embRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#14B8A6" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.7" />
+    </linearGradient>
+
+    <!-- Light Text Gradient -->
+    <linearGradient id="embLightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F0F9FF" />
+    </linearGradient>
+
+    <filter id="embGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Outer Circle Border Ring -->
+  <circle cx="200" cy="200" r="182" fill="none" stroke="url(#embRingGrad)" stroke-width="6" />
+
+  <!-- Inner Soft Glass Fill -->
+  <circle cx="200" cy="200" r="176" fill="rgba(15, 23, 42, 0.5)" />
+
+  <!-- Dome Arch -->
+  <path d="M 132,168 A 68,68 0 0,1 268,168" fill="none" stroke="url(#embNavyGrad)" stroke-width="14" stroke-linecap="round" />
+
+  <!-- Lower Sweeping Horizon Arc -->
+  <path d="M 72,210 Q 200,132 328,210 Q 200,168 72,210 Z" fill="url(#embNavyGrad)" />
+
+  <!-- Tech Network Nodes on Right Side -->
+  <!-- Hexagon 1 -->
+  <polygon points="252,142 272,129 292,142 292,162 272,175 252,162" fill="rgba(20, 184, 166, 0.22)" stroke="url(#embTealGrad)" stroke-width="5" />
+  <!-- Hexagon 2 -->
+  <polygon points="278,110 298,97 318,110 318,130 298,143 278,130" fill="rgba(20, 184, 166, 0.22)" stroke="url(#embTealGrad)" stroke-width="5" />
+
+  <!-- Network Node Lines & Dots -->
+  <line x1="232" y1="110" x2="255" y2="103" stroke="#2DD4BF" stroke-width="3.5" />
+  <circle cx="232" cy="110" r="8" fill="#38BDF8" />
+
+  <line x1="285" y1="78" x2="308" y2="97" stroke="#2DD4BF" stroke-width="3.5" />
+  <circle cx="285" cy="78" r="8" fill="#38BDF8" />
+
+  <line x1="318" y1="130" x2="335" y2="150" stroke="#2DD4BF" stroke-width="3.5" />
+  <circle cx="335" cy="150" r="8" fill="#38BDF8" />
+
+  <!-- Typography: DIGITAL -->
+  <text x="200" y="272" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="38" fill="url(#embLightGrad)" letter-spacing="3">DIGITAL</text>
+
+  <!-- Typography: HORIZON. -->
+  <text x="200" y="322" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="800" font-size="34" fill="url(#embTealGrad)" letter-spacing="4">HORIZON<tspan fill="#2DD4BF" font-size="40">.</tspan></text>
+</svg>

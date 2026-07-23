@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380">
+  <defs>
+    <linearGradient id="findBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="50%" stop-color="#1E1B4B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+  </defs>
+
+  <rect x="5" y="5" width="590" height="370" rx="20" fill="url(#findBg)" stroke="#6366F1" stroke-width="2"/>
+  
+  <rect x="20" y="20" width="160" height="32" rx="6" fill="url(#purpleGrad)"/>
+  <text x="100" y="41" font-family="'Poppins', sans-serif" font-weight="800" font-size="12" fill="#FFFFFF" text-anchor="middle">FIND LOST DL SERVICE</text>
+
+  <text x="350" y="42" font-family="'Poppins', sans-serif" font-weight="800" font-size="16" fill="#FFFFFF" text-anchor="middle">LOST DRIVING LICENCE RECOVERY</text>
+
+  <rect x="20" y="65" width="560" height="245" rx="12" fill="#111827" stroke="#312E81" stroke-width="1.5"/>
+
+  <!-- Magnifying Glass Search Graphic -->
+  <g transform="translate(430, 90)">
+    <rect x="0" y="0" width="120" height="130" rx="12" fill="#1E1B4B" stroke="#6366F1" stroke-width="2"/>
+    <circle cx="50" cy="55" r="30" fill="none" stroke="#818CF8" stroke-width="4"/>
+    <line x1="72" y1="77" x2="100" y2="105" stroke="#818CF8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 38 55 L 46 63 L 62 47" fill="none" stroke="#4ADE80" stroke-width="3" stroke-linecap="round"/>
+    <text x="60" y="120" font-family="'Poppins', sans-serif" font-size="9" font-weight="800" fill="#A5B4FC" text-anchor="middle">SEARCHING SARATHI</text>
+  </g>
+
+  <g font-family="'Poppins', sans-serif">
+    <text x="40" y="105" font-size="11" fill="#9CA3AF">LOST YOUR DL?</text>
+    <text x="170" y="105" font-size="13" fill="#A5B4FC" font-weight="700">WE FIND YOUR DL NUMBER INSTANTLY!</text>
+
+    <text x="40" y="135" font-size="11" fill="#9CA3AF">REQUIRED DATA:</text>
+    <text x="170" y="135" font-size="13" fill="#FFFFFF" font-weight="600">FULL NAME • DOB • DISTRICT</text>
+
+    <text x="40" y="165" font-size="11" fill="#9CA3AF">DATABASE:</text>
+    <text x="170" y="165" font-size="12" fill="#38BDF8" font-weight="700">MORTH SARATHI PARIVAHAN ALL-INDIA</text>
+
+    <text x="40" y="195" font-size="11" fill="#9CA3AF">ACCURACY:</text>
+    <text x="170" y="195" font-size="12" fill="#4ADE80" font-weight="700">100% GUARANTEED MATCH OR FULL SUPPORT</text>
+
+    <text x="40" y="225" font-size="11" fill="#9CA3AF">OUTPUT:</text>
+    <text x="170" y="225" font-size="12" fill="#FCD34D" font-weight="700">DL NUMBER &amp; OFFICIAL PDF COPY</text>
+  </g>
+
+  <rect x="5" y="325" width="590" height="50" fill="#0B0F19"/>
+  <rect x="5" y="360" width="590" height="15" fill="#4F46E5" rx="10"/>
+  <text x="25" y="348" font-family="'Poppins', sans-serif" font-size="11" fill="#F8FAFC" font-weight="700">DIGITAL HORIZON • FIND YOUR LOST DL SERVICE</text>
+  <text x="575" y="348" font-family="'Poppins', sans-serif" font-size="10" fill="#818CF8" font-weight="700" text-anchor="end">FRONT PAGE</text>
+</svg>

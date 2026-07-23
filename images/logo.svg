@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120">
+  <defs>
+    <!-- Electric Navy / Blue Gradient -->
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+    <!-- Vibrant Teal / Cyan Gradient -->
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="50%" stop-color="#14B8A6" />
+      <stop offset="100%" stop-color="#0D9488" />
+    </linearGradient>
+
+    <!-- Outer Ring Gradient -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#14B8A6" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- White-to-Cyan Soft Gradient for Top Text -->
+    <linearGradient id="textWhiteGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E0F2FE" />
+    </linearGradient>
+
+    <!-- Subtle Glow Filter -->
+    <filter id="logoGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- CIRCULAR EMBLEM (Matching Uploaded Design) -->
+  <g transform="translate(0, 0)">
+    <!-- Outer Circle Ring -->
+    <circle cx="60" cy="60" r="54" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" />
+
+    <!-- Inner Subtle Glass Background -->
+    <circle cx="60" cy="60" r="52" fill="rgba(15, 23, 42, 0.45)" />
+
+    <!-- Dome Arch -->
+    <path d="M 40,51 A 20,20 0 0,1 80,51" fill="none" stroke="url(#navyGrad)" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- Lower Sweeping Horizon Arc -->
+    <path d="M 22,64 Q 60,40 98,64 Q 60,51 22,64 Z" fill="url(#navyGrad)" />
+
+    <!-- Tech Network Nodes on Right Side -->
+    <!-- Hexagon 1 -->
+    <polygon points="76,43 82,39 88,43 88,49 82,53 76,49" fill="rgba(20, 184, 166, 0.2)" stroke="url(#tealGrad)" stroke-width="1.8" />
+    <!-- Hexagon 2 -->
+    <polygon points="84,33 90,29 96,33 96,39 90,43 84,39" fill="rgba(20, 184, 166, 0.2)" stroke="url(#tealGrad)" stroke-width="1.8" />
+
+    <!-- Network Node Lines & Dots -->
+    <line x1="70" y1="33" x2="77" y2="31" stroke="#2DD4BF" stroke-width="1.2" />
+    <circle cx="70" cy="33" r="2.5" fill="#38BDF8" />
+
+    <line x1="86" y1="23" x2="93" y2="29" stroke="#2DD4BF" stroke-width="1.2" />
+    <circle cx="86" cy="23" r="2.5" fill="#38BDF8" />
+
+    <line x1="96" y1="39" x2="101" y2="45" stroke="#2DD4BF" stroke-width="1.2" />
+    <circle cx="101" cy="45" r="2.5" fill="#38BDF8" />
+
+    <!-- Emblem Inner Text -->
+    <text x="60" y="80" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="10.5" fill="url(#textWhiteGrad)" letter-spacing="1">DIGITAL</text>
+    <text x="60" y="93" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="800" font-size="9.5" fill="url(#tealGrad)" letter-spacing="1.2">HORIZON<tspan fill="#2DD4BF">.</tspan></text>
+  </g>
+
+  <!-- BRAND TYPOGRAPHY (Header Text) -->
+  <g transform="translate(132, 0)">
+    <text x="0" y="55" font-family="'Poppins', sans-serif" font-weight="900" font-size="34" fill="url(#textWhiteGrad)" letter-spacing="1.5">DIGITAL</text>
+    <text x="0" y="93" font-family="'Poppins', sans-serif" font-weight="800" font-size="30" fill="url(#tealGrad)" letter-spacing="3">HORIZON<tspan fill="#2DD4BF" font-size="36">.</tspan></text>
+  </g>
+</svg>

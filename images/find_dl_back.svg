@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380">
+  <defs>
+    <linearGradient id="findBgBack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B132B" />
+      <stop offset="50%" stop-color="#1C1A4A" />
+      <stop offset="100%" stop-color="#0B132B" />
+    </linearGradient>
+  </defs>
+
+  <rect x="5" y="5" width="590" height="370" rx="20" fill="url(#findBgBack)" stroke="#6366F1" stroke-width="2"/>
+  
+  <text x="300" y="42" font-family="'Poppins', sans-serif" font-weight="800" font-size="16" fill="#FFFFFF" text-anchor="middle">HOW OUR DL FINDING SERVICE WORKS</text>
+
+  <rect x="20" y="65" width="560" height="245" rx="12" fill="#111827" stroke="#312E81" stroke-width="1.5"/>
+
+  <g font-family="'Poppins', sans-serif" font-size="12">
+    <!-- Step 1 -->
+    <rect x="40" y="85" width="30" height="30" rx="15" fill="#4F46E5"/>
+    <text x="55" y="105" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+    <text x="85" y="105" fill="#A5B4FC" font-weight="700">SUBMIT DETAILS:</text>
+    <text x="210" y="105" fill="#FFFFFF">Provide Full Name, DOB and District in WhatsApp form.</text>
+
+    <!-- Step 2 -->
+    <rect x="40" y="135" width="30" height="30" rx="15" fill="#4F46E5"/>
+    <text x="55" y="155" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+    <text x="85" y="155" fill="#A5B4FC" font-weight="700">SARATHI SEARCH:</text>
+    <text x="210" y="155" fill="#FFFFFF">We cross-reference state RTO records to locate your DL.</text>
+
+    <!-- Step 3 -->
+    <rect x="40" y="185" width="30" height="30" rx="15" fill="#4F46E5"/>
+    <text x="55" y="205" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+    <text x="85" y="205" fill="#A5B4FC" font-weight="700">RECEIVE ON WHATSAPP:</text>
+    <text x="255" y="205" fill="#FFFFFF">Get your verified DL Number and PDF directly on WhatsApp.</text>
+  </g>
+
+  <rect x="40" y="240" width="520" height="45" rx="8" fill="#1E1B4B" stroke="#6366F1" stroke-width="1"/>
+  <text x="300" y="267" font-family="'Poppins', sans-serif" font-size="12" fill="#4ADE80" font-weight="700" text-anchor="middle">⚡ FASTEST DL RECOVERY IN KARNATAKA &amp; ALL INDIA</text>
+
+  <rect x="5" y="325" width="590" height="50" fill="#0B0F19"/>
+  <rect x="5" y="360" width="590" height="15" fill="#4F46E5" rx="10"/>
+  <text x="25" y="348" font-family="'Poppins', sans-serif" font-size="11" fill="#F8FAFC" font-weight="700">www.DGHORIZON.in • RELIABLE SEARCH SERVICE</text>
+  <text x="575" y="348" font-family="'Poppins', sans-serif" font-size="10" fill="#818CF8" font-weight="700" text-anchor="end">BACK SIDE</text>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "name": "DIGITAL HORIZON",
+  "description": "Digital RC & Driving Licence Services - Fast, Reliable & Trusted",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

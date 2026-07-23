@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380">
+  <defs>
+    <!-- Sky Blue Header Gradient -->
+    <linearGradient id="headerBlueBack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#BAE6FD" />
+      <stop offset="50%" stop-color="#7DD3FC" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <!-- Heavy Blur Filter for Privacy Censor -->
+    <filter id="censorBlurBackIndia" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.5" />
+    </filter>
+
+    <filter id="frostedBoxBackIndia" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+  </defs>
+
+  <!-- Outer Card Canvas -->
+  <rect x="4" y="4" width="592" height="372" rx="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- TOP HEADER BANNER -->
+  <path d="M 4,20 A 16,16 0 0,1 20,4 L 580,4 A 16,16 0 0,1 596,20 L 596,55 L 4,55 Z" fill="url(#headerBlueBack)" />
+  <line x1="4" y1="55" x2="596" y2="55" stroke="#0284C7" stroke-width="1.5"/>
+
+  <!-- DL No. Text in Header -->
+  <text x="24" y="36" font-family="'Courier New', Courier, monospace" font-weight="900" font-size="20" fill="#000000">DL No. AS12 1988</text>
+
+  <!-- DL Number Second Half HALF-BLURRED (0046963) -->
+  <g transform="translate(235, 16)">
+    <text x="5" y="20" font-family="'Courier New', Courier, monospace" font-weight="900" font-size="20" fill="#000000" filter="url(#censorBlurBackIndia)">0046963</text>
+    <rect x="0" y="0" width="102" height="26" rx="4" fill="rgba(148, 163, 184, 0.72)" filter="url(#frostedBoxBackIndia)" stroke="#475569" stroke-width="1"/>
+    <text x="51" y="17" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-weight="800" font-size="9" fill="#0F172A" letter-spacing="0.5">BLURRED</text>
+  </g>
+
+  <!-- MIDDLE TOP SECTION: QR CODE & MISC VALIDITIES -->
+  <!-- Scannable Style Vector QR Code (Left) -->
+  <g transform="translate(42, 68)">
+    <rect x="0" y="0" width="95" height="95" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+    
+    <!-- Top-Left Finder Square -->
+    <rect x="8" y="8" width="26" height="26" fill="#000000"/>
+    <rect x="13" y="13" width="16" height="16" fill="#FFFFFF"/>
+    <rect x="17" y="17" width="8" height="8" fill="#000000"/>
+
+    <!-- Top-Right Finder Square -->
+    <rect x="61" y="8" width="26" height="26" fill="#000000"/>
+    <rect x="66" y="13" width="16" height="16" fill="#FFFFFF"/>
+    <rect x="70" y="17" width="8" height="8" fill="#000000"/>
+
+    <!-- Bottom-Left Finder Square -->
+    <rect x="8" y="61" width="26" height="26" fill="#000000"/>
+    <rect x="13" y="66" width="16" height="16" fill="#FFFFFF"/>
+    <rect x="17" y="70" width="8" height="8" fill="#000000"/>
+
+    <!-- QR Data Matrix Modules -->
+    <rect x="40" y="8" width="6" height="6" fill="#000000"/>
+    <rect x="50" y="14" width="6" height="6" fill="#000000"/>
+    <rect x="40" y="24" width="6" height="6" fill="#000000"/>
+    <rect x="8" y="40" width="6" height="6" fill="#000000"/>
+    <rect x="20" y="46" width="6" height="6" fill="#000000"/>
+    <rect x="30" y="40" width="6" height="6" fill="#000000"/>
+    <rect x="42" y="38" width="8" height="8" fill="#000000"/>
+    <rect x="54" y="38" width="8" height="8" fill="#000000"/>
+    <rect x="68" y="38" width="8" height="8" fill="#000000"/>
+    <rect x="80" y="48" width="8" height="8" fill="#000000"/>
+    <rect x="42" y="52" width="6" height="6" fill="#000000"/>
+    <rect x="54" y="52" width="6" height="6" fill="#000000"/>
+    <rect x="42" y="66" width="8" height="8" fill="#000000"/>
+    <rect x="58" y="66" width="8" height="8" fill="#000000"/>
+    <rect x="72" y="66" width="8" height="8" fill="#000000"/>
+    <rect x="42" y="78" width="8" height="8" fill="#000000"/>
+    <rect x="68" y="78" width="8" height="8" fill="#000000"/>
+    <rect x="80" y="78" width="8" height="8" fill="#000000"/>
+  </g>
+
+  <!-- Labels next to QR code -->
+  <g transform="translate(175, 72)" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#000000">
+    <text x="0" y="0">ADPVEH No.(Regn.Numbers)</text>
+    <text x="0" y="40">Hazardous validity</text>
+    <text x="220" y="40">Hill Validity</text>
+  </g>
+
+  <!-- VEHICLE CLASS TABLE (GRID) -->
+  <g transform="translate(42, 172)">
+    <!-- Table Grid Frame -->
+    <rect x="0" y="0" width="505" height="120" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+
+    <!-- Header Row Background (Light Cyan) -->
+    <rect x="0" y="0" width="505" height="24" fill="#BAE6FD" stroke="#334155" stroke-width="1"/>
+
+    <!-- Column Grid Lines -->
+    <line x1="60" y1="0" x2="60" y2="120" stroke="#334155" stroke-width="1"/>
+    <line x1="125" y1="0" x2="125" y2="120" stroke="#334155" stroke-width="1"/>
+    <line x1="185" y1="0" x2="185" y2="120" stroke="#334155" stroke-width="1"/>
+    <line x1="255" y1="0" x2="255" y2="120" stroke="#334155" stroke-width="1"/>
+    <line x1="310" y1="0" x2="310" y2="120" stroke="#334155" stroke-width="1"/>
+    <line x1="370" y1="0" x2="370" y2="120" stroke="#334155" stroke-width="1"/>
+    <line x1="435" y1="0" x2="435" y2="120" stroke="#334155" stroke-width="1"/>
+
+    <!-- Horizontal Row Lines -->
+    <line x1="0" y1="24" x2="505" y2="24" stroke="#334155" stroke-width="1"/>
+    <line x1="0" y1="48" x2="505" y2="48" stroke="#334155" stroke-width="1"/>
+    <line x1="0" y1="72" x2="505" y2="72" stroke="#334155" stroke-width="1"/>
+    <line x1="0" y1="96" x2="505" y2="96" stroke="#334155" stroke-width="1"/>
+
+    <!-- Header Text Labels -->
+    <g font-family="'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="900" fill="#0F172A" text-anchor="middle">
+      <text x="30" y="15">Class of Vehicle</text>
+      <text x="92" y="15">Code</text>
+      <text x="155" y="15">Issued by</text>
+      <text x="220" y="15">Date of Issue</text>
+      <text x="282" y="11">Vehicle</text>
+      <text x="282" y="20">Category</text>
+      <text x="340" y="11">Badge</text>
+      <text x="340" y="20">Number</text>
+      <text x="402" y="11">Badge</text>
+      <text x="402" y="20">Issued Date</text>
+      <text x="470" y="11">Badge</text>
+      <text x="470" y="20">Issued by</text>
+    </g>
+
+    <!-- Row 1: MCWG -->
+    <!-- Bike Icon -->
+    <g transform="translate(22, 28)">
+      <circle cx="4" cy="12" r="4" fill="none" stroke="#000000" stroke-width="1.2"/>
+      <circle cx="12" cy="12" r="4" fill="none" stroke="#000000" stroke-width="1.2"/>
+      <path d="M 4,12 L 8,5 L 12,12 M 8,5 L 14,5" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </g>
+    <g font-family="'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="800" fill="#000000" text-anchor="middle">
+      <text x="92" y="40">MCWG</text>
+      <text x="155" y="40">AS12</text>
+      <text x="220" y="40">27-08-2020</text>
+      <text x="282" y="40">NT</text>
+    </g>
+
+    <!-- Row 2: LMV -->
+    <!-- Car Icon -->
+    <g transform="translate(20, 52)">
+      <rect x="2" y="8" width="14" height="6" rx="2" fill="none" stroke="#000000" stroke-width="1.2"/>
+      <circle cx="5" cy="14" r="2" fill="#000000"/>
+      <circle cx="13" cy="14" r="2" fill="#000000"/>
+      <path d="M 4,8 L 6,3 L 12,3 L 14,8 Z" fill="none" stroke="#000000" stroke-width="1.2"/>
+    </g>
+    <g font-family="'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="800" fill="#000000" text-anchor="middle">
+      <text x="92" y="64">LMV</text>
+      <text x="155" y="64">AS12</text>
+      <text x="220" y="64">27-08-2020</text>
+      <text x="282" y="64">NT</text>
+    </g>
+  </g>
+
+  <!-- Far Right Vertical Text: Form 7 Rule 16 (2) -->
+  <g transform="translate(560, 200) rotate(90)">
+    <text x="0" y="0" font-family="'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="11" fill="#000000" letter-spacing="0.5">Form 7 Rule 16 (2)</text>
+  </g>
+
+  <!-- BOTTOM FOOTER SECTION -->
+  <!-- Mobile Number: First Half Clear (94352), Second Half HALF-BLURRED (62900) -->
+  <g transform="translate(42, 332)">
+    <text x="0" y="0" font-family="'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="15" fill="#000000">Mobile Number: </text>
+    <!-- First Half Clear -->
+    <text x="135" y="0" font-family="'Courier New', Courier, monospace" font-weight="900" font-size="16" fill="#000000">94352</text>
+
+    <!-- Second Half HALF-BLURRED (62900) -->
+    <g transform="translate(195, -16)">
+      <text x="4" y="16" font-family="'Courier New', Courier, monospace" font-weight="900" font-size="16" fill="#000000" filter="url(#censorBlurBackIndia)">62900</text>
+      <rect x="0" y="0" width="70" height="22" rx="3" fill="rgba(148, 163, 184, 0.72)" filter="url(#frostedBoxBackIndia)" stroke="#475569" stroke-width="1"/>
+      <text x="35" y="14" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-weight="800" font-size="8.5" fill="#0F172A">BLURRED</text>
+    </g>
+  </g>
+
+  <!-- Licencing Authority Stamps (Bottom Right) -->
+  <g transform="translate(415, 324)">
+    <text x="70" y="0" text-anchor="middle" font-family="'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="15" fill="#0F172A">Licencing Authority</text>
+    <text x="70" y="18" text-anchor="middle" font-family="'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="13" fill="#1E3A8A">DTO,JORHAT</text>
+  </g>
+</svg>
